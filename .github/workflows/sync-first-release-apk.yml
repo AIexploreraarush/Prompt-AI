@@ -1,0 +1,46 @@
+name: Sync First Release APK from Android Build
+
+on:
+  push:
+    paths:
+      - ".github/workflows/sync-first-release-apk.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  sync-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Download the latest standalone APK
+        run: |
+          curl --fail --location --retry 5 --retry-all-errors \
+            "https://github.com/AIexploreraarush/AI-Prompt-AI/releases/latest/download/Prompt-AI.apk" \
+            --output Prompt-AI.apk
+          test -s Prompt-AI.apk
+          test "$(stat -c%s Prompt-AI.apk)" -gt 1000000000
+          file Prompt-AI.apk
+          sha256sum Prompt-AI.apk
+
+      - name: Update the existing first-release page and replace its APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: PromptAI
+          name: Prompt AI – First Official Release
+          target_commitish: main
+          body: |
+            ## Features
+            - Built-in AI assistant with a local model.
+            - On-device chat without an API key.
+            - Offline use after installation and model setup.
+            - Conversation history saved locally on the device.
+            - Simple chat interface for questions, learning, writing and ideas.
+
+            ## Important notes
+            - This is a compact offline AI model. It can make mistakes, give incomplete answers, and may not know every topic.
+            - It does not have live web access or automatically know current events.
+            - The APK is large because the full AI model is bundled inside it.
+          files: Prompt-AI.apk
+          overwrite_files: true
+          fail_on_unmatched_files: true
