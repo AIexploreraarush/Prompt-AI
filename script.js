@@ -28,10 +28,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const downloadButton = document.getElementById('downloadButton');
   const downloadStatus = document.getElementById('downloadStatus');
   if (downloadButton) {
-    downloadButton.href = 'https://github.com/AIexploreraarush/Prompt-AI/releases';
+    downloadButton.href = 'https://github.com/AIexploreraarush/AI-Prompt-AI/releases/latest/download/Prompt-AI.apk';
     downloadButton.addEventListener('click', () => {
       if (downloadStatus) {
-        downloadStatus.textContent = 'Opening the Prompt AI GitHub Releases page. Choose the latest release and its APK asset.';
+        downloadStatus.textContent = 'Starting the latest Prompt AI APK download.';
       }
     });
   }
