@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const downloadButton = document.getElementById('downloadButton');
   const downloadStatus = document.getElementById('downloadStatus');
   if (downloadButton) {
-    downloadButton.href = 'https://github.com/AIexploreraarush/Prompt-AI/releases/latest/download/Prompt-AI.apk';
+    downloadButton.href = 'https://github.com/AIexploreraarush/AI-Prompt-AI/releases/latest/download/Prompt-AI.apk';
     downloadButton.addEventListener('click', () => {
       if (downloadStatus) {
         downloadStatus.textContent = 'Starting the latest Prompt AI APK download.';
